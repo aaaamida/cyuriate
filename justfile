@@ -2,7 +2,7 @@ alias r := run
 alias d := dev
 
 run:
-    deno run --allow-net main.ts
+    deno run --allow-net --allow-read --allow-write --allow-ffi --allow-env main.ts
 
 dev:
-    deno task dev
+    deno run --watch --allow-net --allow-write --allow-read --allow-ffi --allow-env main.ts
