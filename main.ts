@@ -1,20 +1,34 @@
-export function handler(req: Request): Response {
-  const url = new URL(req.url);
+import { meow } from "./src/ui/ui.ts";
+import {
+        deleteMangaReviewScore,
+        getAllManga,
+        getMangaWithId,
+        setMangaReviewScore,
+        updateMangaReview,
+        updateMangaScore,
+} from "./src/db/db.ts";
 
-  if (url.pathname === "/api") {
-    return Response.json({
-      message: "Hello, world!",
-      time: new Date().toISOString(),
-    });
-  }
+import { Hono } from "@hono/hono";
 
-  return new Response("<h1>Welcome to Deno!</h1>", {
-    headers: { "content-type": "text/html" },
-  });
-}
+const app = new Hono();
 
-// @ts-ignore: Property 'main' does not exist
+app.get("/meow", meow);
+
+app.get("/api", getAllManga);
+
+app.get("/api/manga", getAllManga);
+app.get("/api/manga/:id", getMangaWithId);
+app.post("/api/manga/:id", setMangaReviewScore);
+app.delete("/api/manga/:id", deleteMangaReviewScore);
+app.patch("/api/manga/:id", updateMangaReview);
+app.patch("/api/manga/:id", updateMangaScore);
+
+app.notFound((ctx) => { return ctx.text("Not Found", 404) });
+
 if (import.meta.main) {
-  // @ts-ignore: Deno not found?
-  Deno.serve(handler);
+        const server = Deno.serve(app.fetch);
+        Deno.addSignalListener("SIGINT", async () => {
+                console.log("Interrupt signal detected. Shutting down.");
+                await server.shutdown();
+        })
 }

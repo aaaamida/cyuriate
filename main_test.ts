@@ -1,6 +1,8 @@
+// @ts-ignore: cannot find module it says
 import { assertEquals } from "@std/assert";
 import { handler } from "./main.ts";
 
+// @ts-ignore: Deno available
 Deno.test("returns html on /", async () => {
   const res = handler(new Request("http://localhost/"));
   assertEquals(res.headers.get("content-type"), "text/html");
@@ -8,6 +10,7 @@ Deno.test("returns html on /", async () => {
   assertEquals(body.includes("Welcome to Deno"), true);
 });
 
+// @ts-ignore: Deno available
 Deno.test("returns json on /api", async () => {
   const res = handler(new Request("http://localhost/api"));
   const data = await res.json();
